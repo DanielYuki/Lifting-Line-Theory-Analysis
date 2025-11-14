@@ -1,9 +1,12 @@
 include("llt.jl")
 
 # Create plots directory if it doesn't exist
-if !isdir("plots")
-    mkdir("plots")
-    println("Created 'plots' directory")
+plots_dir = joinpath(@__DIR__, "plots")
+if !isdir(plots_dir)
+    mkdir(plots_dir)
+    println("Created 'plots' directory at: $plots_dir")
+else
+    println("Using existing 'plots' directory at: $plots_dir")
 end
 
 # Wing configurations for comparative study
@@ -76,22 +79,22 @@ println("\n=== Generating Spanwise Distribution Plots ===")
 p1 = plot(y1, cl1/CL1_new, label=WING1.name, lw=2, xlabel="Span position y", 
          ylabel="cl/CL", title="Local Lift Distribution", legend=:best, size=(800,600))
 plot!(p1, y2, cl2/CL2_new, label=WING2.name, lw=2, ls=:dash)
-savefig(p1, "cl_ratio.png")
+savefig(p1, "plots/cl_ratio.png")
 
 p2 = plot(y1, Γ1, label=WING1.name, lw=2, xlabel="Span position y", 
          ylabel="Circulation Γ", title="Circulation Distribution", legend=:best, size=(800,600))
 plot!(p2, y2, Γ2, label=WING2.name, lw=2, ls=:dash)
-savefig(p2, "gamma.png")
+savefig(p2, "plots/gamma.png")
 
 p3 = plot(y1, cdi1/CDi1, label=WING1.name, lw=2, xlabel="Span position y", 
          ylabel="cdi/CDi", title="Induced Drag Distribution", legend=:best, size=(800,600))
 plot!(p3, y2, cdi2/CDi2, label=WING2.name, lw=2, ls=:dash)
-savefig(p3, "cdi.png")
+savefig(p3, "plots/cdi.png")
 
 p4 = plot(y1, αi1, label=WING1.name, lw=2, xlabel="Span position y", 
          ylabel="Induced angle αi [rad]", title="Induced Angle Distribution", legend=:best, size=(800,600))
 plot!(p4, y2, αi2, label=WING2.name, lw=2, ls=:dash)
-savefig(p4, "alpha_i.png")
+savefig(p4, "plots/alpha_i.png")
 
 # ========================================
 # Analysis: Numerical Convergence Study
@@ -127,11 +130,11 @@ function convergence_study(wing_params, α_target)
 end
 
 p_g1, p_cl1 = convergence_study(WING1, α1_CL05)
-savefig(p_g1, "wing1_gamma_compare_N.png")
-savefig(p_cl1, "wing1_cl_ratio_compare_N.png")
+savefig(p_g1, "plots/wing1_gamma_compare_N.png")
+savefig(p_cl1, "plots/wing1_cl_ratio_compare_N.png")
 
 p_g2, p_cl2 = convergence_study(WING2, α2_CL05)
-savefig(p_g2, "wing2_gamma_compare_N.png")
-savefig(p_cl2, "wing2_cl_ratio_compare_N.png")
+savefig(p_g2, "plots/wing2_gamma_compare_N.png")
+savefig(p_cl2, "plots/wing2_cl_ratio_compare_N.png")
 
-println("\n✓ Analysis complete! Generated 8 visualization files.")
+println("\n✓ Analysis complete! 8 plots saved to 'plots/' directory.")
